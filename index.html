@@ -289,7 +289,8 @@ window.PLAN = [
   var clamp = function (v, a, b) { return isFinite(v) ? Math.max(a, Math.min(b, v)) : a; };
 
   // ---------- state ----------
-  var S = loadLocal() || { start: toIso(new Date()), days: {} };
+  var tm = new Date(); tm.setDate(tm.getDate() + 1);
+  var S = loadLocal() || { start: toIso(tm), days: {} };
   var view = 'day';
   var cur = clamp(todayIdx(), 1, N);
   if (!S.apps) S.apps = {};
