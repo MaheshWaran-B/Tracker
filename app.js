@@ -1,275 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>90-Day Plan Tracker</title>
-<meta name="claude:search" content="A personal 90-day study checklist and progress tracker. Each day lists the timetable tasks (DSA, full stack, data science, SQL, aptitude, project, applications) with checkboxes, plus an overall percentage, streak, pace and a 13-week heatmap. Looks like a clean habit tracker or to-do app.">
-<style>
-:root{--bg:#f6f5f1;--surface:#fff;--ink:#1d2125;--muted:#656b72;--line:#e3e1da;--accent:#0f766e;--on:#fff;--r:14px}
-@media(prefers-color-scheme:dark){:root{--bg:#121518;--surface:#1b1f23;--ink:#e9ebed;--muted:#9aa2a9;--line:#2b3136;--accent:#2dd4bf;--on:#062b28}}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:22px 16px 64px}
-.muted{color:var(--muted);font-size:14px}
-.tnum{font-variant-numeric:tabular-nums}
-.right{text-align:right}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-<style>
-.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
-h1{margin:2px 0 16px;font-size:28px;letter-spacing:-.02em;line-height:1.15}
-#hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:12px}
-.big{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.big span{font-size:26px;color:var(--muted);margin-left:2px}
-.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
-.bar.sm{height:8px;border-radius:4px}
-.bar>i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .25s}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
-@media(min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}}
-.tile{border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
-.tl{font-size:12px;color:var(--muted);font-weight:600}
-.tv{font-size:20px;font-weight:650;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ts{font-size:12px;color:var(--muted)}
-</style>
-<header>
-  <div class="kicker">Full Stack + Data Science</div>
-  <h1>90-Day Plan Tracker</h1>
-  <section id="hero" aria-label="Overall progress"></section>
-</header>
-
-<style>
-.tabs{display:flex;gap:4px;margin:18px 0 14px;padding:4px;background:var(--line);border-radius:12px}
-.tabs button{flex:1;border:0;background:transparent;padding:9px 12px;border-radius:9px;font-weight:600;color:var(--muted)}
-.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-</style>
-<nav class="tabs" role="tablist" aria-label="Views">
-  <button type="button" role="tab" id="tab-day">Day checklist</button>
-  <button type="button" role="tab" id="tab-progress">Progress</button>
-  <button type="button" role="tab" id="tab-apps">Applications</button>
-</nav>
-
-<style>
-.note{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
-.daynav{display:flex;align-items:center;gap:10px}
-.daytitle{flex:1;min-width:0}
-.dt{font-size:22px;font-weight:700;letter-spacing:-.01em}
-.dt em{font-style:normal;font-size:12px;font-weight:700;background:var(--accent);color:var(--on);padding:2px 8px;border-radius:99px;vertical-align:3px;margin-left:6px}
-.ghost{background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:44px;height:44px;font-size:22px;line-height:1}
-.ghost:disabled{opacity:.35;cursor:default}
-.ghost.sm{height:36px;min-width:0;padding:0 14px;font-size:14px}
-.link{background:none;border:0;padding:6px 0;color:var(--accent);font-weight:600;font-size:14px;text-decoration:underline}
-.dayprog{display:flex;align-items:center;gap:12px;margin:14px 0 12px}
-.dayprog .bar{flex:1}
-.dayprog .muted{white-space:nowrap}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.row{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:56px}
-.row:hover{border-color:var(--muted)}
-.box{flex:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;margin-top:1px;color:transparent;transition:background .12s}
-.box svg{width:16px;height:16px}
-.row.on .box{background:var(--accent);border-color:var(--accent);color:var(--on)}
-.txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.ttl{font-weight:600}
-.row.on .ttl{color:var(--muted)}
-.sub{font-size:13px;color:var(--muted)}
-.time{flex:none;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
-.actions{display:flex;gap:8px;margin-top:14px}
-</style>
-
-<style>
-h2{font-size:17px;margin:22px 0 10px}
-h2:first-child{margin-top:4px}
-.grid{display:grid;gap:6px}
-.wk{display:grid;grid-template-columns:40px 1fr 40px;gap:8px;align-items:center}
-.wl{font-size:12px;color:var(--muted);font-weight:600}
-.wp{font-size:12px;color:var(--muted);text-align:right}
-.cells{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.cell{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink);padding:0}
-.cell.empty{border:0;background:transparent}
-.cell.l1,.sw.l1{background:color-mix(in oklab,var(--accent) 20%,var(--surface));border-color:transparent}
-.cell.l2,.sw.l2{background:color-mix(in oklab,var(--accent) 38%,var(--surface));border-color:transparent}
-.cell.l3,.sw.l3{background:color-mix(in oklab,var(--accent) 55%,var(--surface));border-color:transparent}
-.cell.l4,.sw.l4{background:var(--accent);border-color:transparent;color:var(--on)}
-.cell.today{outline:2px solid var(--ink);outline-offset:1px}
-.legend{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12px;flex-wrap:wrap}
-.legend .gap{margin-left:auto}
-.sw{width:18px;height:18px;border-radius:5px;border:1px solid var(--line);background:var(--surface);display:inline-block}
-.cats{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.crow{display:grid;grid-template-columns:110px 1fr 40px 56px;gap:10px;align-items:center}
-.cn{font-size:14px;font-weight:600}
-.cp{font-size:14px;font-weight:650;text-align:right}
-.cc{font-size:12px;text-align:right}
-@media(max-width:420px){.crow{grid-template-columns:92px 1fr 36px}.cc{display:none}}
-.settings{margin-top:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.settings summary{cursor:pointer;font-weight:600}
-.settings label{display:block;margin:12px 0 4px;font-size:14px}
-.settings input{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.settings p{margin:8px 0 0}
-.tabs button{padding:9px 6px}
-.addform{margin:14px 0}
-.fgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:6px}
-@media(min-width:560px){.fgrid{grid-template-columns:1fr 1fr}}
-.addform label,.afields label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:0}
-.addform .fgrid input,.addform .fgrid select,.afields input,.afields select{display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}
-.addform label.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-weight:400;color:var(--ink);font-size:14px}
-.addform label.chk input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--accent)}
-.primary{background:var(--accent);color:var(--on);border:0;border-radius:10px;padding:11px 18px;font-weight:650}
-.empty{text-align:center;padding:24px 8px}
-.apps{margin-top:6px}
-.app{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
-.ah{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.am{min-width:0}
-.at{font-weight:650;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--muted);text-decoration:none}
-button.chip{cursor:pointer}
-.chip.ok{background:color-mix(in oklab,var(--accent) 20%,var(--surface));color:var(--ink);border-color:transparent}
-.chip.lnk{color:var(--accent)}
-.afields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-@media(max-width:480px){.afields{grid-template-columns:1fr 1fr}.afields label:first-child{grid-column:1/-1}}
-.settings input[type=date]{min-width:0}
-#sync{margin-top:28px;text-align:center;font-size:12px;color:var(--muted)}
-</style>
-
-<main id="view" aria-live="off"></main>
-<div id="sync"></div>
-<noscript><p class="note">JavaScript is disabled in your browser. Enable it to use the 90-Day Plan Tracker.</p></noscript>
-
-</div>
-<script>
-// 90-Day Job-Getting Plan — one row per day: [Full Stack, Data Science, Coding focus, Project task]
-window.WEEKS = [
-  "Set up and foundations",
-  "JavaScript and data handling",
-  "React and statistics",
-  "React depth and inference",
-  "Backend and machine learning foundations",
-  "Database and supervised ML",
-  "Full-stack integration and model improvement",
-  "Deployment and model explanation",
-  "Second project and analytics",
-  "Production readiness and interview depth",
-  "Interview-focused consolidation",
-  "Applications and mock interviews",
-  "Final readiness and interview conversion"
-];
-
-window.PLAN = [
-  // Week 1
-  ["HTML structure, semantic tags, forms", "Python refresh: variables, types and control flow", "Arrays: traversal and basic patterns", "Create responsive personal portfolio page"],
-  ["CSS selectors, box model, typography", "Lists, tuples, sets and dictionaries", "Strings: frequency and reversal", "Add navigation and contact section"],
-  ["Flexbox and responsive layout", "Functions, comprehensions and modules", "Hash maps / sets", "Make layout mobile-friendly"],
-  ["JavaScript variables, types and operators", "NumPy arrays and indexing", "Two-pointer basics", "Start churn dataset exploration"],
-  ["Conditions, loops and functions", "NumPy operations and broadcasting", "Basic sorting and complexity", "Clean column names and data types"],
-  ["Python functions, collections and strings", "Pandas Series and DataFrames", "Mixed easy problems", "Create initial charts and notes"],
-  ["Weekly review, timed quiz and mini build", "Pandas mini exercise and review", "Timed coding test + error review", "Publish progress to GitHub; review"],
-  // Week 2
-  ["DOM selection and events", "Pandas filtering and sorting", "Sliding window basics", "Add form validation to portfolio"],
-  ["Forms and validation", "Missing values and duplicates", "Binary search foundations", "Build interactive DOM feature"],
-  ["Scope, hoisting and closures", "Groupby and aggregation", "Recursion basics", "Fetch and display public sample data"],
-  ["Arrays and objects in JavaScript", "Merge, join and concat", "Linked list concepts", "Clean churn dataset"],
-  ["Callbacks, promises and async/await", "Pivot tables and outlier checks", "Singly linked list operations", "Analyse churn by customer segment"],
-  ["Fetch API and error handling", "EDA workflow and chart selection", "Mixed arrays / strings / hash maps", "Build EDA visualisations"],
-  ["Build a small interactive app and review", "EDA mini assessment and summary", "Timed assessment and review", "Write project README and findings"],
-  // Week 3
-  ["React setup, JSX and components", "Mean, median, mode and spread", "Stack and queue concepts", "Convert portfolio into React"],
-  ["Props and component composition", "Variance and standard deviation", "Implement stack and queue", "Create reusable components"],
-  ["State and event handling", "Probability fundamentals", "Valid parentheses pattern", "Add stateful interaction"],
-  ["useState and useEffect", "Conditional probability and Bayes intuition", "Binary search variations", "Create routing and navigation"],
-  ["Forms and controlled inputs", "Common distributions", "Linked list reversal", "Build reusable form"],
-  ["React Router basics", "Correlation and covariance", "Fast/slow pointer patterns", "Connect to a sample API"],
-  ["Build and review a multi-page React app", "Statistics quiz and interpretation", "Weekly DSA mock", "Deploy frontend preview and review"],
-  // Week 4
-  ["React hooks practice", "Sampling and sampling bias", "Trees and binary trees", "Add dashboard page and reusable cards"],
-  ["Conditional rendering and lists", "Confidence intervals intuition", "Tree traversals: DFS", "Add filters and state"],
-  ["Lifting state and Context basics", "Hypothesis testing", "BST search and insert", "Connect API data"],
-  ["Reusable components and custom hooks", "p-value interpretation", "Tree height and level order", "Add TypeScript to key components"],
-  ["TypeScript fundamentals", "A/B testing basics", "Heap / priority queue basics", "Add loading / error handling"],
-  ["API loading / error states", "Data visualisation storytelling", "Mixed tree problems", "Write component tests or manual test cases"],
-  ["React assessment and revision", "Statistics mini case study", "Timed DSA assessment", "Review and deploy frontend"],
-  // Week 5
-  ["Node.js runtime and npm", "ML workflow and train/test split", "Graph representation basics", "Create Express API skeleton"],
-  ["Express server and routing", "Linear regression", "BFS and DFS", "Build CRUD endpoints"],
-  ["REST API design", "Regression metrics: MAE, MSE, RMSE, R²", "Connected components", "Add request validation"],
-  ["Middleware and validation", "Logistic regression", "Sorting patterns review", "Connect PostgreSQL"],
-  ["Error handling and status codes", "Classification metrics and confusion matrix", "Recursion / backtracking intro", "Create customer / task schema"],
-  ["Postman API testing", "Precision, recall and F1", "Mixed medium problems", "Test endpoints with Postman"],
-  ["Backend mini assessment", "Baseline churn model and review", "Timed coding test", "Document API and commit"],
-  // Week 6
-  ["PostgreSQL tables and data types", "Decision trees", "Hashing and frequency patterns", "Implement database relationships"],
-  ["Primary / foreign keys and constraints", "Random forest", "Sliding window practice", "Build registration / login flow"],
-  ["Joins and relationships", "KNN", "Binary search practice", "Hash passwords securely"],
-  ["Indexes and query plans basics", "Naive Bayes", "Linked list / stack / queue review", "Add JWT-based authentication"],
-  ["Transactions and normalization", "SVM intuition", "Tree practice", "Protect routes and roles"],
-  ["Authentication concepts and password hashing", "Cross-validation", "Graph practice", "Add integration tests"],
-  ["SQL + backend assessment", "Compare models on churn dataset", "Weekly DSA mock", "Review security and update README"],
-  // Week 7
-  ["Connect React frontend to Express API", "Feature engineering", "Trees and BST mixed practice", "Connect login UI to backend"],
-  ["Authentication flow in frontend", "Categorical encoding", "Heap problems", "Build task CRUD screens"],
-  ["Protected routes", "Scaling and preprocessing", "Graph BFS / DFS problems", "Add search and pagination"],
-  ["State management patterns", "Pipelines in scikit-learn", "Topological sort concept", "Add role-based UI"],
-  ["Search, filter and pagination", "Class imbalance handling", "Backtracking patterns", "Connect dashboard to database"],
-  ["File upload basics and validation", "ROC-AUC and threshold selection", "Mixed company-style questions", "Test complete user flow"],
-  ["Full-stack integration review", "Tune and compare churn models", "Timed assessment", "Deploy staging version"],
-  // Week 8
-  ["Environment variables and configuration", "Explain model choices and limitations", "Dynamic programming: 1D basics", "Deploy frontend and backend"],
-  ["CORS and API security basics", "Feature importance", "Climbing stairs / house robber patterns", "Configure production environment"],
-  ["Testing with Jest / Vitest basics", "Error analysis", "Greedy basics", "Add logs and error handling"],
-  ["Logging and debugging", "Data leakage and overfitting", "Intervals patterns", "Save model pipeline"],
-  ["Deployment concepts", "Hyperparameter tuning", "Mixed arrays / strings", "Create prediction API prototype"],
-  ["Docker fundamentals", "Model interpretation and business action", "Mixed trees / graphs", "Test prediction endpoint"],
-  ["Full-stack deployment checklist", "Prepare churn project presentation", "DSA mock and weak-area list", "Record demo and update README"],
-  // Week 9
-  ["TypeScript deeper practice", "Time-series basics and date handling", "DP practice", "Add final feature to SaaS project"],
-  ["API documentation with OpenAPI / Swagger", "Aggregation by time period", "Graph shortest path intuition", "Improve responsive UI"],
-  ["Performance and caching basics", "Forecasting concepts", "Union-find concept", "Add API documentation"],
-  ["Accessibility and responsive review", "Train/test split for time series", "Bit manipulation basics", "Build sales dataset pipeline"],
-  ["Frontend testing practice", "Forecast evaluation", "Company-style mixed coding", "Create sales KPI charts"],
-  ["Backend testing practice", "Power BI / dashboard fundamentals", "Review weak topics", "Create Power BI dashboard"],
-  ["Full-stack project audit", "Sales analytics mini case", "Timed coding mock", "Write business insights and publish"],
-  // Week 10
-  ["Security: input validation and common risks", "FastAPI fundamentals", "Revise arrays, strings, hashing", "Fix project bugs and edge cases"],
-  ["Authentication / authorization review", "Serve ML model with FastAPI", "Revise linked lists, stacks, queues", "Add security checks"],
-  ["Database performance and indexing", "Serialize / load model safely", "Revise trees and heaps", "Create Dockerfile"],
-  ["Dockerize app", "Build prediction request schema", "Revise graphs", "Add CI workflow"],
-  ["CI/CD basics with GitHub Actions", "Validate API inputs and outputs", "Revise DP basics", "Deploy final version"],
-  ["Cloud deployment fundamentals", "MLflow / experiment tracking concepts", "Company timed test", "Prepare architecture diagram"],
-  ["Project architecture mock explanation", "End-to-end ML demo review", "Analyse mistakes and retry", "Record 3-minute project walkthrough"],
-  // Week 11
-  ["JavaScript interview topics: closures, event loop", "Python interview questions", "Company-specific DSA set 1", "Polish SaaS project README"],
-  ["React interview topics: hooks, rendering", "Pandas / NumPy interview questions", "Company-specific DSA set 2", "Add screenshots and demo link"],
-  ["Node / Express interview topics", "Statistics interview questions", "SQL timed test", "Polish ML project README"],
-  ["REST API and authentication questions", "ML algorithms comparison", "Aptitude timed test", "Add model evaluation table"],
-  ["SQL and database design questions", "Metrics and model selection questions", "OOP / DBMS / OS revision", "Prepare project trade-off answers"],
-  ["Testing and deployment questions", "Case study: churn / retention", "Mixed technical assessment", "Resume project bullet review"],
-  ["Full Stack mock interview", "Data Science mock interview", "Mock assessment and review", "Portfolio quality audit"],
-  // Week 12
-  ["Solve Full Stack take-home style task", "Solve a data cleaning case", "Daily mixed DSA practice", "Apply to matched Full Stack roles"],
-  ["Debug a broken API / UI exercise", "Perform EDA under time limit", "SQL joins / CTE / window functions", "Apply to matched DS / Analyst roles"],
-  ["Build a small feature under time limit", "Train and evaluate a model", "Aptitude full mock", "Tailor resume to one job description"],
-  ["Explain frontend architecture", "Explain feature engineering", "Company assessment simulation", "Follow up on active applications"],
-  ["Explain backend architecture", "Explain metrics and limitations", "Retry failed coding questions", "Practise HR answers"],
-  ["Full Stack technical mock", "Data Science technical mock", "Resume-based technical questions", "Conduct mock interview"],
-  ["Review weak answers", "Review weak answers", "Weekly performance review", "Track applications and next actions"],
-  // Week 13
-  ["Revise JavaScript and React high-frequency topics", "Revise Python / Pandas / NumPy", "One timed DSA set daily", "Finalise Full Stack portfolio"],
-  ["Revise Node / API / security", "Revise statistics and ML algorithms", "One SQL set daily", "Finalise DS portfolio"],
-  ["Revise SQL and DBMS", "Revise metrics and model validation", "One aptitude set daily", "Check resume and LinkedIn"],
-  ["Solve one timed Full Stack task", "Solve one timed DS case", "Company-specific assessment", "Apply to best-fit active roles"],
-  ["Full Stack mock interview", "Data Science mock interview", "Review all mistakes and patterns", "Prepare interview logistics and HR answers"],
-  ["Review project demo and resume", "Review project demo and resume", "Final combined mock assessment", "90-day review and next 30-day action plan"]
-];
-
-</script>
-<script>
 (function () {
   'use strict';
 
@@ -286,29 +14,22 @@ window.PLAN = [
   var fromIso = function (s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
   var fmt = function (d) { return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };
   var fmtLong = function (d) { return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
-  var clamp = function (v, a, b) { return isFinite(v) ? Math.max(a, Math.min(b, v)) : a; };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
 
   // ---------- state ----------
-  var tm = new Date(); tm.setDate(tm.getDate() + 1);
-  var S = loadLocal() || { start: toIso(tm), days: {} };
+  var S = loadLocal() || { start: toIso(new Date()), days: {} };
   var view = 'day';
   var cur = clamp(todayIdx(), 1, N);
   if (!S.apps) S.apps = {};
   var STATUSES = ['Saved', 'Applied', 'Assessment', 'Interview', 'Offer', 'Rejected', 'No response'];
   var db = null, base = '', cloud = false;
 
-  function validIso(s) {
-    return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(fromIso(s).getTime());
-  }
   function loadLocal() {
     try {
       var raw = localStorage.getItem(LS_KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
-      if (o && validIso(o.start) && o.days && typeof o.days === 'object' && !Array.isArray(o.days)) {
-        if (!o.apps || typeof o.apps !== 'object' || Array.isArray(o.apps)) o.apps = {};
-        return o;
-      }
+      if (o && typeof o.start === 'string' && o.days) return o;
     } catch (e) {}
     return null;
   }
@@ -465,7 +186,10 @@ window.PLAN = [
     html += '</div>';
     html += '<details class="settings"><summary>Settings</summary><label for="start">Day 1 date</label>' +
       '<input type="date" id="start" value="' + esc(S.start) + '">' +
-      '<p class="muted">Changing this shifts every date. Your ticks stay on the same day numbers.</p></details>';
+      '<p class="muted">Changing this shifts every date. Your ticks stay on the same day numbers.</p>' +
+      '<div class="bk"><button type="button" class="ghost sm" data-act="export">Export backup</button>' +
+      '<label class="ghost sm filebtn">Import backup<input type="file" id="import" accept="application/json,.json" hidden></label></div>' +
+      '<p class="muted">A backup is one .json file with your ticks and applications. Export it now and then, especially before clearing browser data.</p></details>';
     $('#view').innerHTML = html;
   }
 
@@ -637,11 +361,36 @@ window.PLAN = [
     else if (a === 'today') { cur = clamp(todayIdx(), 1, N); render(); }
     else if (a === 'all') { setAll(true); render(); }
     else if (a === 'none') { setAll(false); render(); }
+    else if (a === 'export') { exportBackup(); }
   });
+  function exportBackup() {
+    try {
+      var blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob), l = document.createElement('a');
+      l.href = url; l.download = 'plan-tracker-backup-' + toIso(new Date()) + '.json';
+      document.body.appendChild(l); l.click(); l.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    } catch (e) {}
+  }
+  function importBackup(file) {
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var o = JSON.parse(r.result);
+        if (!o || typeof o.start !== 'string' || typeof o.days !== 'object') throw new Error('bad');
+        S = { start: o.start, days: o.days || {}, apps: o.apps || {} };
+        saveLocal(); cur = clamp(todayIdx(), 1, N); render();
+        if (db) { Object.keys(S.days).forEach(function (n) { queueDay(+n); }); Object.keys(S.apps).forEach(queueApp); queueSettings(); }
+      } catch (e) { alert_('That file is not a tracker backup.'); }
+    };
+    r.readAsText(file);
+  }
+  function alert_(msg) { var s = $('#sync'); if (s) s.textContent = msg; }
   document.addEventListener('submit', function (e) {
     if (e.target.id === 'appform') { e.preventDefault(); addApp(); }
   });
   document.addEventListener('change', function (e) {
+    if (e.target.id === 'import' && e.target.files && e.target.files[0]) { importBackup(e.target.files[0]); return; }
     var f = e.target.dataset && e.target.dataset.f, card = e.target.closest && e.target.closest('.app');
     if (f && card && S.apps[card.dataset.id]) {
       S.apps[card.dataset.id][f] = e.target.value; saveLocal(); queueApp(card.dataset.id); appSummary(); return;
@@ -698,16 +447,7 @@ window.PLAN = [
     } catch (err) { /* stay local */ }
   }
 
-  try {
-    render();
-  } catch (err) {
-    var v = $('#view');
-    if (v) v.innerHTML = '<div class="note">Could not display the tracker (' + esc(err && err.message ? err.message : 'error') +
-      '). Try clearing saved data for this page in your browser settings, then reload.</div>';
-  }
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  render();
   initCloud();
 })();
-
-</script>
-</body>
-</html>
