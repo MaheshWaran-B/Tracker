@@ -141,6 +141,7 @@ button.chip{cursor:pointer}
 
 <main id="view" aria-live="off"></main>
 <div id="sync"></div>
+<noscript><p class="note">JavaScript is disabled in your browser. Enable it to use the 90-Day Plan Tracker.</p></noscript>
 
 </div>
 <script>
@@ -285,7 +286,7 @@ window.PLAN = [
   var fromIso = function (s) { var p = s.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
   var fmt = function (d) { return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); };
   var fmtLong = function (d) { return d.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); };
-  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var clamp = function (v, a, b) { return isFinite(v) ? Math.max(a, Math.min(b, v)) : a; };
 
   // ---------- state ----------
   var S = loadLocal() || { start: toIso(new Date()), days: {} };
@@ -295,12 +296,18 @@ window.PLAN = [
   var STATUSES = ['Saved', 'Applied', 'Assessment', 'Interview', 'Offer', 'Rejected', 'No response'];
   var db = null, base = '', cloud = false;
 
+  function validIso(s) {
+    return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(fromIso(s).getTime());
+  }
   function loadLocal() {
     try {
       var raw = localStorage.getItem(LS_KEY);
       if (!raw) return null;
       var o = JSON.parse(raw);
-      if (o && typeof o.start === 'string' && o.days) return o;
+      if (o && validIso(o.start) && o.days && typeof o.days === 'object' && !Array.isArray(o.days)) {
+        if (!o.apps || typeof o.apps !== 'object' || Array.isArray(o.apps)) o.apps = {};
+        return o;
+      }
     } catch (e) {}
     return null;
   }
@@ -690,7 +697,13 @@ window.PLAN = [
     } catch (err) { /* stay local */ }
   }
 
-  render();
+  try {
+    render();
+  } catch (err) {
+    var v = $('#view');
+    if (v) v.innerHTML = '<div class="note">Could not display the tracker (' + esc(err && err.message ? err.message : 'error') +
+      '). Try clearing saved data for this page in your browser settings, then reload.</div>';
+  }
   initCloud();
 })();
 
