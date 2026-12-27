@@ -17,7 +17,8 @@ Open http://localhost:8765 in Chrome or Edge, then click the install icon in the
 - Clearing site data deletes it. Use Progress tab > Settings > Export backup now and then, and Import backup to restore on another browser or computer.
 
 ## Edit it
-- `plan.js`: the 90 days of topics. Change any row.
+- `plan.js`: the 90 days of daily topics. Change any row.
+- `topics.js`: your full syllabus for the Topics tab. Add, remove or rename topics.
 - `app.js`: the checklist items, streak rule and tabs.
 - After editing, change `VERSION` in `sw.js` (for example to `plan90-v2`) so installed copies pick up the change.
 

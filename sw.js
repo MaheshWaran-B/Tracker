@@ -1,6 +1,6 @@
 // Offline cache. Bump VERSION whenever you edit any file so installed copies refresh.
 const VERSION = 'plan90-v2';
-const FILES = ['./', './index.html', './app.js', './plan.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const FILES = ['./', './index.html', './app.js', './plan.js', './topics.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
